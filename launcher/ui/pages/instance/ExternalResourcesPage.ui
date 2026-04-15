@@ -86,6 +86,7 @@
    <addaction name="separator"/>
    <addaction name="actionViewHomepage"/>
    <addaction name="actionViewFolder"/>
+   <addaction name="actionBisectProblem"/>
   </widget>
   <action name="actionAddItem">
    <property name="text">
@@ -216,6 +217,17 @@
    </property>
    <property name="toolTip">
     <string>View the homepages of all selected items.</string>
+   </property>
+  </action>
+  <action name="actionBisectProblem">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Bisect problem</string>
+   </property>
+   <property name="toolTip">
+    <string>Run an interactive binary search to debug a problem.</string>
    </property>
   </action>
  </widget>

@@ -72,6 +72,7 @@ class ModFolderPage : public ExternalResourcesPage {
     void deleteModMetadata();
     void exportModMetadata();
     void changeModVersion();
+    void bisectProblem();
 
    protected:
     ModFolderModel* m_model;

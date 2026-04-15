@@ -38,6 +38,7 @@
 
 #include "ModFolderPage.h"
 #include "minecraft/mod/Resource.h"
+#include "ui/dialogs/BisectProblemDialog.h"
 #include "ui/dialogs/ExportToModListDialog.h"
 #include "ui/dialogs/InstallLoaderDialog.h"
 #include "ui_ExternalResourcesPage.h"
@@ -108,6 +109,10 @@ ModFolderPage::ModFolderPage(BaseInstance* inst, ModFolderModel* model, QWidget*
     ui->actionExportMetadata->setToolTip(tr("Export mod's metadata to text."));
     connect(ui->actionExportMetadata, &QAction::triggered, this, &ModFolderPage::exportModMetadata);
     ui->actionsToolbar->insertActionAfter(ui->actionViewHomepage, ui->actionExportMetadata);
+
+    ui->actionBisectProblem->setEnabled(true);
+    connect(ui->actionBisectProblem, &QAction::triggered, this, &ModFolderPage::bisectProblem);
+    ui->actionsToolbar->insertActionAfter(ui->actionExportMetadata, ui->actionBisectProblem);
 
     ui->actionsToolbar->insertActionAfter(ui->actionViewFolder, ui->actionViewConfigs);
 }
@@ -358,6 +363,12 @@ void ModFolderPage::exportModMetadata()
 
     std::sort(selectedMods.begin(), selectedMods.end(), [](const Mod* a, const Mod* b) { return a->name() < b->name(); });
     ExportToModListDialog dlg(m_instance->name(), selectedMods, this);
+    dlg.exec();
+}
+
+void ModFolderPage::bisectProblem()
+{
+    BisectProblemDialog dlg(this);
     dlg.exec();
 }
 
